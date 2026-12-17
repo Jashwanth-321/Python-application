@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanderlust Travels | Book your next trip</title>
+  <meta name="description" content="Browse curated travel packages across India and the world, and book your seats online." />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand">🧭 Wanderlust<span>Travels</span></a>
+      <nav>
+        <a href="#packages">Packages</a>
+        <a href="#my-bookings">My Bookings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <h1>Find your next adventure</h1>
+        <p class="hero-sub">Handpicked tour packages across India and the world, with transparent prices and instant seat booking.</p>
+
+        <form id="search-form" class="search-bar" role="search">
+          <input id="q" type="search" placeholder="Where do you want to go?" aria-label="Search destination" maxlength="100" />
+          <select id="category" aria-label="Category">
+            <option value="">All categories</option>
+            <option value="beach">🏖️ Beach</option>
+            <option value="city">🌆 City</option>
+            <option value="culture">🏛️ Culture</option>
+            <option value="mountain">🏔️ Mountain</option>
+            <option value="adventure">🧗 Adventure</option>
+            <option value="nature">🌿 Nature</option>
+            <option value="spiritual">🛕 Spiritual</option>
+          </select>
+          <select id="max-price" aria-label="Maximum price">
+            <option value="">Any budget</option>
+            <option value="20000">Under ₹20,000</option>
+            <option value="50000">Under ₹50,000</option>
+            <option value="100000">Under ₹1,00,000</option>
+          </select>
+          <button type="submit" class="btn primary">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="packages" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Popular packages</h2>
+          <p class="muted">Prices per person, inclusive of stay and guided tours.</p>
+        </div>
+        <div id="package-grid" class="grid" aria-live="polite"></div>
+        <p id="empty-state" class="empty" hidden>No packages match your search. Try a different destination or budget.</p>
+      </div>
+    </section>
+
+    <section id="my-bookings" class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>My bookings</h2>
+          <p class="muted">Enter the email you booked with to see and manage your trips.</p>
+        </div>
+        <form id="lookup-form" class="lookup-form">
+          <input id="lookup-email" type="email" placeholder="you@example.com" required aria-label="Booking email" />
+          <button type="submit" class="btn primary">Show bookings</button>
+        </form>
+        <div id="bookings-list" class="bookings-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© Wanderlust Travels. Built with FastAPI and PostgreSQL.</p>
+    </div>
+  </footer>
+
+  <dialog id="booking-dialog" aria-labelledby="booking-title">
+    <form id="booking-form" novalidate>
+      <div class="dialog-head">
+        <h3 id="booking-title">Book your trip</h3>
+        <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+      </div>
+
+      <div id="booking-summary" class="summary"></div>
+
+      <input type="hidden" id="package-id" name="package_id" />
+
+      <label>
+        Full name
+        <input name="customer_name" required minlength="2" maxlength="120" autocomplete="name" />
+      </label>
+      <label>
+        Email
+        <input name="customer_email" type="email" required maxlength="254" autocomplete="email" />
+      </label>
+      <label>
+        Phone
+        <input name="phone" type="tel" required minlength="7" maxlength="20" placeholder="+91 98765 43210" autocomplete="tel" />
+      </label>
+      <label>
+        Travelers
+        <input id="travelers" name="travelers" type="number" min="1" max="20" value="1" required />
+      </label>
+
+      <div class="total-row">
+        <span>Total</span>
+        <strong id="booking-total">₹0</strong>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Confirm booking</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast-container" role="status" aria-live="polite"></div>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

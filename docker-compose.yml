@@ -1,0 +1,42 @@
+services:
+  # Public entry point: serves the UI and proxies /api/ to the API server.
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api-server
+    restart: unless-stopped
+
+  # Private API: reachable only from other containers on the compose network.
+  api-server:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://travel:${POSTGRES_PASSWORD:-travel_secret}@db:5432/travel
+    expose:
+      - "8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Private PostgreSQL 17 database.
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: travel
+      POSTGRES_USER: travel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-travel_secret}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U travel -d travel"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:
